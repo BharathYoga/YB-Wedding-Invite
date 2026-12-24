@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bharath & Yoganayaki | Wedding Invitation</title>
+
+    <!-- Tamil font for closing caption -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=3">
+
+</head>
+
+<body>
+
+    <!-- OPTIONAL BACKGROUND MUSIC -->
+
+    <audio id="weddingMusic" loop preload="none">
+
+        <source src="music/wedding.mp3" type="audio/mpeg">
+
+    </audio>
+
+    <button id="musicButton"
+            class="music-button"
+            aria-label="Play music"
+            hidden>
+
+        ♫
+
+    </button>
+
+
+    <!-- ==================================
+         PAGE 1 : ANIMATED ENVELOPE
+    =================================== -->
+
+    <section id="page1" class="page">
+
+        <div class="envelope-container" id="envelope">
+
+            <div class="envelope-back"></div>
+
+            <div class="envelope-flap"></div>
+
+
+            <!-- INVITATION CARD -->
+
+            <div class="invitation-card"
+                 id="invitationCard"
+                 aria-hidden="true">
+
+                <div class="opening-photo">
+
+                    <span>Couple Photo 1</span>
+
+                    <img src="images/couple-opening.jpg"
+                         alt="Bharath and Yoganayaki"
+                         onerror="this.hidden=true">
+
+                </div>
+
+                <p class="small-text">
+
+                    You are invited to celebrate
+
+                </p>
+
+                <h2 class="calligraphy">
+
+                    Our Forever
+
+                </h2>
+
+            </div>
+
+
+            <!-- ENVELOPE FRONT -->
+
+            <div class="envelope-front"></div>
+
+
+            <!-- BY PEACOCK LOGO -->
+
+            <button class="wax-seal"
+                    id="waxSeal"
+                    onclick="openEnvelope()"
+                    aria-label="Open wedding invitation">
+
+                <img src="images/by-logo.png"
+                     alt="BY Peacock Monogram"
+                     onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+
+                <span hidden>BY</span>
+
+            </button>
+
+        </div>
+
+        <p id="openingHint">
+
+            Tap the seal to unfold our invitation
+
+        </p>
+
+        <button class="primary-button"
+                id="continueButton"
+                onclick="showPage(2)"
+                hidden>
+
+            Open Invitation →
+
+        </button>
+
+    </section>
+
+
+    <!-- ==================================
+         PAGE 2 : WEDDING INTRODUCTION
+    =================================== -->
+
+    <section id="page2"
+             class="page floral-page"
+             hidden>
+
+        <img class="wedding-logo"
+             src="images/by-logo.png"
+             alt="BY Peacock Monogram"
+             onerror="this.hidden=true">
+
+        <h1>The Beginning of Our Forever</h1>
+
+        <p class="romantic-quote">
+
+            He asked. She said yes.<br>
+
+            And together, we chose forever.
+
+        </p>
+
+        <p>
+
+            With immense joy and hearts full of love,
+            we invite you to celebrate the beautiful union of
+
+        </p>
+
+
+        <!-- GROOM DETAILS -->
+
+        <div class="person-details">
+
+            <h2>Dr. R. Bharath, Pharm.D</h2>
+
+            <p>
+
+                Clinical Disclosure Professional<br>
+
+                Novo Nordisk, Bangalore
+
+            </p>
+
+            <p class="parents">
+
+                Son of Ravi & Parimala Ravi
+
+            </p>
+
+        </div>
+
+        <div class="ampersand">&</div>
+
+
+        <!-- BRIDE DETAILS -->
+
+        <div class="person-details">
+
+            <h2>M. R. Yoganayaki, B.E.</h2>
+
+            <p>
+
+                Consultant (Business Analyst)<br>
+
+                OneGlobe Systems, Chennai
+
+            </p>
+
+            <p class="parents">
+
+                Daughter of Mullai Ravi & Anitha Mullai Ravi
+
+            </p>
+
+        </div>
+
+
+        <!-- MAIN COUPLE PHOTOGRAPH -->
+
+        <div class="main-photo">
+
+            <span>Couple Photo 2</span>
+
+            <img src="images/couple-main.jpg"
+                 alt="Bharath and Yoganayaki together"
+                 onerror="this.hidden=true">
+
+        </div>
+
+        <button class="primary-button"
+                onclick="showPage(3)">
+
+            Discover the Celebration →
+
+        </button>
+
+    </section>
+
+
+    <!-- ==================================
+         PAGE 3 : DATE REVEAL
+    =================================== -->
+
+    <section id="page3"
+             class="page floral-page"
+             hidden>
+
+        <img class="wedding-logo"
+             src="images/by-logo.png"
+             alt="BY Peacock Monogram"
+             onerror="this.hidden=true">
+
+        <h2>The Days Our Stars Align</h2>
+
+        <p class="romantic-quote">
+
+            Some moments are destined to become eternity.
+
+        </p>
+
+        <p class="reveal-instruction">
+
+            Set each butterfly free to discover our cherished dates.
+
+        </p>
+
+        <div class="events">
+
+
+            <!-- RECEPTION : BLUE B BUTTERFLY -->
+
+            <div class="event-card reception-card">
+
+                <h2>Reception</h2>
+
+                <div class="date-reveal">
+
+                    <button class="butterfly-button"
+                            aria-controls="receptionDate"
+                            aria-expanded="false"
+                            aria-label="Reveal reception date"
+                            onclick="revealButterfly(this)">
+
+                        <img class="butterfly-image"
+                             src="images/butterfly-b.png"
+                             alt="Blue B butterfly"
+                             onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+
+                        <span class="butterfly-fallback" hidden>
+
+                            🦋
+
+                        </span>
+
+                        <span class="butterfly-hint">
+
+                            Touch to reveal
+
+                        </span>
+
+                    </button>
+
+                    <div id="receptionDate"
+                         class="event-date"
+                         tabindex="-1"
+                         hidden>
+
+                        <div class="date-number">09</div>
+
+                        <p>Tuesday</p>
+
+                        <p>February 2027</p>
+
+                        <p>6:30 PM onwards</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- WEDDING : PINK Y BUTTERFLY -->
+
+            <div class="event-card wedding-card">
+
+                <h2>Wedding</h2>
+
+                <div class="date-reveal">
+
+                    <button class="butterfly-button"
+                            aria-controls="weddingDate"
+                            aria-expanded="false"
+                            aria-label="Reveal wedding date"
+                            onclick="revealButterfly(this)">
+
+                        <img class="butterfly-image"
+                             src="images/butterfly-y.png"
+                             alt="Pink Y butterfly"
+                             onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+
+                        <span class="butterfly-fallback" hidden>
+
+                            🦋
+
+                        </span>
+
+                        <span class="butterfly-hint">
+
+                            Touch to reveal
+
+                        </span>
+
+                    </button>
+
+                    <div id="weddingDate"
+                         class="event-date"
+                         tabindex="-1"
+                         hidden>
+
+                        <div class="date-number">10</div>
+
+                        <p>Wednesday</p>
+
+                        <p>February 2027</p>
+
+                        <p>9:00 AM – 10:00 AM</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VENUE DETAILS -->
+
+        <h3>The Venue</h3>
+
+        <h2>Sri Senthur Mahal</h2>
+
+        <p>Morappur</p>
+
+        <a class="primary-button"
+           href="https://www.bing.com/maps?q=Sri+Senthur+Mahal+A%2FC&amp;cp=12.113696098327637~78.40799713134766&amp;lvl=15"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            View Venue Location
+
+        </a>
+
+
+        <!-- FINALIZED POETIC MESSAGE -->
+
+        <p class="romantic-quote closing-poem">
+
+            An evening where happiness blooms.<br>
+
+            A morning where two hearts take vows.<br>
+
+            An eternity where every tomorrow is ours.
+
+        </p>
+
+        <p>
+
+            Your presence is the perfect finishing
+            touch to begin our story.
+
+        </p>
+
+
+        <!-- GHIBLI RING PHOTOGRAPH -->
+
+        <figure class="ring-memory">
+
+            <img src="images/couple-rings.png"
+                 alt="Bharath and Yoganayaki holding hands"
+                 loading="lazy">
+
+            <figcaption lang="ta">
+
+                !!கை சேர்க்குமே அதுவாய் உனை!!
+
+            </figcaption>
+
+        </figure>
+
+
+        <!-- CLOSING SIGNATURE -->
+
+        <p class="closing-love">
+
+            With love,
+
+        </p>
+
+        <h2 class="calligraphy signature">
+
+            Bharath & Yoganayaki
+
+        </h2>
+
+        <button class="back-button"
+                onclick="showPage(1)">
+
+            Replay Invitation
+
+        </button>
+
+    </section>
+
+    <script src="script.js?v=3"></script>
+
+</body>
+
+</html>
